@@ -59,7 +59,7 @@
   "index.about.paragraph3": "More than simply taking photos, my goal is to help people connect beautiful memories with the incredible landscapes of Ella. Seeing clients happy and creating experiences they will always remember brings me genuine joy.",
   "index.about.4.h3": "Trusted by Travelers",
   "index.about.paragraph4": "Many of my clients come through recommendations from previous travelers, which means a lot to me and motivates me to continue creating meaningful experiences for every couples and visitor I work with.",
-  "index.about.button": "Read More",
+  "index.about.button": "Read More About Me",
 
   "index.portfolio.work": "Work",
   "index.portfolio.h2": "My Portfolio",
@@ -164,6 +164,7 @@
   "about.choose.section-label": "Choose Us",
   "about.choose.title": "Why Choose Us?",
   "about.choose.h2-1": "Affordable Pricing",
+  "about.choose.paragraph1": "High-quality photography services offered at fair, competitive, and budget-friendly rates.",
   "about.choose.h2-2": "Flexible Packages",
   "about.choose.paragraph2": "Customizable packages tailored to fit your specific needs, vision, and event requirements.",
   "about.choose.h2-3": "Fast Delivery",
@@ -220,6 +221,7 @@
   "pricing.packages.solo-package-01.p4": "Professional Posing Guidance",
   "pricing.packages.solo-package-01.p5": "Delivered via Private Online Gallery",
   "pricing.packages.solo-package-01.p6": "Free Download Access",
+  "pricing.packages.solo-package-01.p7": "Capture More of Ella's Beautiful Scenery",
   "pricing.packages.solo-package-01.booking": "Book This Package",
 
   "pricing.packages.solo-package-02": "Solo - Package 02",
@@ -248,7 +250,7 @@
   "pricing.packages.2row": "Surprise Proposals",
   "pricing.packages.2row.h3": "Proposal Packages",
   "pricing.packages.proposal-01.normal": "Normal",
-  "pricing.packages.proposal-01": "Proposal - Package 01",
+  "pricing.packages.proposal-01": "Essential Proposal",
   "pricing.packages.proposal-01.p1": "Proposal Photography Coverage",
   "pricing.packages.proposal-01.p2": "couples Photoshoot Session",
   "pricing.packages.proposal-01.p3": "25 Professionally Edited Images",
@@ -258,7 +260,7 @@
   "pricing.packages.proposal-01.booking": "Book This Package",
 
   "pricing.packages.poposal-02.most-popular": "⭐ Most Popular",
-  "pricing.packages.poposal-02": "Proposal - Package 02",
+  "pricing.packages.poposal-02": "Romantic Proposal",
   "pricing.packages.poposal-02.p1": "Proposal Photography Coverage",
   "pricing.packages.poposal-02.p2": "Red Roses Bouquet",
   "pricing.packages.poposal-02.p3": "Champagne Setup",
@@ -270,7 +272,7 @@
   "pricing.packages.poposal-02.booking": "Book This Package",
 
   "pricing.packages.proposal-03.premium": "👑 Premium",
-  "pricing.packages.proposal-03": "Proposal - Package 03",
+  "pricing.packages.proposal-03": "Luxury Proposal Experience",
   "pricing.packages.proposal-03.p1": "The Complete Proposal Experience",
   "pricing.packages.proposal-03.p2": "Proposal Photography Coverage",
   "pricing.packages.proposal-03.p3": "Live Saxophone Performance",
@@ -354,6 +356,7 @@
   "pricing.packages.addons-07": "Professional Videography (2 Reels)",
   "pricing.packages.addons-08": "Additional Location",
   "pricing.packages.addons-09": "Extra Hour Coverage",
+  "pricing.packages.note": "All prices listed in USD. Custom quotes available — <a href=\"./contact.html\" style=\"color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:1px;\">reach out anytime.</a>",
 
   "pricing.location.shot": "Shoot Locations",
   "pricing.location.h2": "Popular Locations",
@@ -490,6 +493,11 @@
   "explore.restaurant.h2": "Best Restaurants &amp; Cafes in Ella",
   "explore.restaurant.p2": "After a day of photography around Ella, here are some local favourites worth visiting for a good meal,coffee or a relaxed evening out.",
   "explore.restaurant.p3": "Tap or hover a card to pause the scroll and read it comfortably.",
+
+  "explore.hotels.p1": "Where To Stay",
+  "explore.hotels.h2": "Best Hotels &amp; Resorts in Ella",
+  "explore.hotels.p2": "Waking up to misty mountains and tea-covered hills is part of the Ella experience. Here are some of the most loved places to stay around Ella — perfect for honeymooners, couples and travellers who want to be close to the best photography locations.",
+  "explore.hotels.p3": "Drag or swipe to browse the hotels.",
 
   "explore.tips.before": "Before You Go",
   "explore.tips.h2": "Tips for Getting the Best Photos in Ella",

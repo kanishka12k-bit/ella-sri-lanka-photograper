@@ -4,24 +4,38 @@ document.addEventListener("DOMContentLoaded", function () {
   let currentSlide = 0;
   const slideInterval = 4500;
 
+  /* Only the first picture loads at start. The others load one at a time,
+     always one step ahead, so the first screen shows up fast. */
+  function loadSlide(s) {
+    if (s && s.dataset.src) {
+      s.src = s.dataset.src;
+      s.removeAttribute('data-src');
+    }
+  }
+
   function nextSlide() {
     const activeSlide = slides[currentSlide];
     slides.forEach(slide => slide.classList.remove('last-active'));
     activeSlide.classList.remove('active');
     activeSlide.classList.add('last-active');
     currentSlide = (currentSlide + 1) % slides.length;
+    loadSlide(slides[currentSlide]);
     slides[currentSlide].classList.add('active');
+    loadSlide(slides[(currentSlide + 1) % slides.length]);
   }
 
   if (slides.length > 0) {
     slides[0].classList.add('active');
+    const startNext = () => loadSlide(slides[1]);
+    if (slides[0].complete) startNext();
+    else slides[0].addEventListener('load', startNext, { once: true });
   }
 
   setInterval(nextSlide, slideInterval);
 });
 
 /*---- reel card -----*/
-const N = 7;   // reel ගණන 5 සිට 7 කරා වෙනස් කළා
+const N = 7;   // number of reels
 const ALL_STATES = [
   'state-center',
   'state-left1','state-left2',
@@ -39,7 +53,7 @@ let center = 0;
 let intervals = new Array(N).fill(null);
 let locked = false;
 
-// N ඕනම ගණනකට (5, 7, 9...) වැඩ කරන විදිහට generic කළ stateOf()
+// generic stateOf(): works for any N (5, 7, 9...)
 function stateOf(idx) {
   const diff = ((idx - center) % N + N) % N;
   let offset = diff;
@@ -81,7 +95,22 @@ function stopProgress(idx) {
   progs[idx].style.width = '0%';
 }
 
+/* Videos are attached only when the reel section is near the screen */
+let videosAttached = false;
+function attachVideos() {
+  if (videosAttached) return;
+  videosAttached = true;
+  videos.forEach((v, i) => {
+    if (v && v.dataset.src) {
+      v.preload = (i === center) ? 'auto' : 'metadata';
+      v.src = v.dataset.src;
+      v.removeAttribute('data-src');
+    }
+  });
+}
+
 function playCenter() {
+  attachVideos();
   const vid = videos[center];
   const muteBtn = cards[center].querySelector('.mute-toggle');
   vid.currentTime = 0;
@@ -156,7 +185,14 @@ document.addEventListener('keydown', e => {
 });
 
 applyStates();
-playCenter();
+(function startReelWhenNear() {
+  const stage = document.querySelector('.reel-stage');
+  if (!('IntersectionObserver' in window) || !stage) { playCenter(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); playCenter(); }
+  }, { rootMargin: '300px 0px' });
+  io.observe(stage);
+})();
 
 /*Variables required for swiping*/
 let touchStartX = 0;
@@ -215,103 +251,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   revealEls.forEach((el) => observer.observe(el));
 });
-
-/* ============================================================
-               TESTIMONIALS — AUTO SLIDER
-   ============================================================ */
-document.addEventListener('DOMContentLoaded', function () {
-  const slider   = document.getElementById('testimonialSlider');
-  const track    = document.getElementById('testimonialTrack');
-  const slides   = track ? Array.from(track.children) : [];
-  const prevBtn  = document.getElementById('testiPrev');
-  const nextBtn  = document.getElementById('testiNext');
-  const dotsWrap = document.getElementById('testimonialDots');
- 
-  if (!slider || !track || slides.length === 0) return;
- 
-  const AUTOPLAY_MS = 5000;
-  let index = 0;
-  let autoplayTimer = null;
- 
-  /* ---- build dots ---- */
-  const dots = slides.map((_, i) => {
-    const btn = document.createElement('button');
-    btn.className = 'testimonial-dot-btn' + (i === 0 ? ' active' : '');
-    btn.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
-    btn.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(btn);
-    return btn;
-  });
- 
-  function render() {
-    track.style.transform = `translateX(-${index * 100}%)`;
-    dots.forEach((d, i) => d.classList.toggle('active', i === index));
- 
-
-    const activeCard = slides[index].querySelector('.testimonial-card');
-    if (activeCard) {
-      activeCard.classList.remove('is-active');
-      void activeCard.offsetWidth;
-      activeCard.classList.add('is-active');
-    }
-  }
- 
-  function goTo(i) {
-    index = (i + slides.length) % slides.length;
-    render();
-    restartAutoplay();
-  }
- 
-  function next() { goTo(index + 1); }
-  function prev() { goTo(index - 1); }
- 
-  function startAutoplay() {
-    stopAutoplay();
-    autoplayTimer = setInterval(next, AUTOPLAY_MS);
-  }
-  function stopAutoplay() {
-    if (autoplayTimer) clearInterval(autoplayTimer);
-  }
-  function restartAutoplay() { startAutoplay(); }
- 
-  /* ---- arrows ---- */
-  if (nextBtn) nextBtn.addEventListener('click', next);
-  if (prevBtn) prevBtn.addEventListener('click', prev);
- 
-  /* ---- pause on hover / focus (desktop) ---- */
-  slider.addEventListener('mouseenter', stopAutoplay);
-  slider.addEventListener('mouseleave', startAutoplay);
-  slider.addEventListener('focusin', stopAutoplay);
-  slider.addEventListener('focusout', startAutoplay);
- 
-  /* ---- swipe support (mobile/touch) ---- */
-  const viewport = slider.querySelector('.testimonial-viewport');
-  let touchStartX = 0;
-  let touchEndX = 0;
- 
-  if (viewport) {
-    viewport.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
-      stopAutoplay();
-    }, { passive: true });
- 
-    viewport.addEventListener('touchend', e => {
-      touchEndX = e.changedTouches[0].screenX;
-      const diff = touchStartX - touchEndX;
-      const SWIPE_THRESHOLD = 40;
-      if (Math.abs(diff) > SWIPE_THRESHOLD) {
-        diff > 0 ? next() : prev();
-      } else {
-        startAutoplay();
-      }
-    }, { passive: true });
-  }
- 
-  /* ---- init ---- */
-  render();
-  startAutoplay();
-});
-
 
 /* ============================================================
              CLIENTS AROUND THE WORLD
@@ -378,3 +317,20 @@ document.addEventListener('DOMContentLoaded', function () {
     track.appendChild(child.cloneNode(true));
   });
 });
+
+/*---- Google reviews (Elfsight): load only when the section is near the screen -----*/
+(function () {
+  const box = document.getElementById('testimonials');
+  if (!box) return;
+  function load() {
+    const s = document.createElement('script');
+    s.src = 'https://elfsightcdn.com/platform.js';
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some(e => e.isIntersecting)) { io.disconnect(); load(); }
+  }, { rootMargin: '600px 0px' });
+  io.observe(box);
+})();

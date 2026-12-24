@@ -82,13 +82,13 @@ document.addEventListener("DOMContentLoaded", function() {
     if (packageVal === 'couple_photoshoot_01') {
         const serviceSelect = document.getElementById('cf-service');
         if (serviceSelect) {
-            serviceSelect.value = "Couple - Package 01";
+            serviceSelect.value = "couples - Package 01";
         }
     }
     if (packageVal === 'couple_photoshoot_02') {
         const serviceSelect = document.getElementById('cf-service');
         if (serviceSelect) {
-            serviceSelect.value = "Couple - Package 02";
+            serviceSelect.value = "couples - Package 02";
         }
     }
     if (packageVal === 'wedding_photoshoot') {

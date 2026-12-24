@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     "?text=" +
     encodeURIComponent(WHATSAPP_MESSAGE);
   link.className = "whatsapp-float wa-hidden";
+  link.setAttribute("aria-label", "Chat on WhatsApp");
   link.target = "_blank";
   link.rel = "noopener";
   link.innerHTML = `

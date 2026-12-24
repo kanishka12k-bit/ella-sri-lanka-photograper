@@ -38,23 +38,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu();
 document.querySelectorAll('.offcanvas-link').forEach(link => {
   link.addEventListener('click', closeMenu);
 });
-/*---- preloader  -----*/
+/*---- preloader -----
+   The loading screen is handled by assets/js/loader.js and assets/css/loader.css.
+   Only pages without a loader show the WhatsApp button from here. */
 window.addEventListener('load', function () {
-  const preloader = document.getElementById('creative-preloader');
-
-  if (preloader) {
-    preloader.classList.add('preloader-fade-out');
-
-    setTimeout(() => {
-      preloader.remove();
-
-      const waBtn = document.querySelector('.whatsapp-float');
-      if (waBtn) waBtn.classList.remove('wa-hidden');
-    }, 600);
-  } else {
-    const waBtn = document.querySelector('.whatsapp-float');
-    if (waBtn) waBtn.classList.remove('wa-hidden');
-  }
+  if (document.getElementById('creative-preloader')) return;
+  const waBtn = document.querySelector('.whatsapp-float');
+  if (waBtn) waBtn.classList.remove('wa-hidden');
 });
 
 
@@ -173,3 +163,63 @@ const counterObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.5 });
 
 document.querySelectorAll('.counter-number').forEach(el => counterObserver.observe(el));
+
+
+/*---- New design: navbar + round social buttons -----
+   1. Navbar: active link + fit the links when space is tight
+   2. Hero social icons become round buttons with a name label */
+(function () {
+  /* ---- 1. Navbar: active link + fit the links when space is tight ---- */
+  const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
+  document.querySelectorAll('.nav-links .nav-link, .offcanvas-link').forEach(link => {
+    const target = link.getAttribute('href').split('/').pop().replace('.html', '');
+    link.classList.toggle('active', target === page);
+  });
+
+  const nav = document.getElementById('mainNav');
+  const row = nav.querySelector('.container-fluid');
+  const brand = nav.querySelector('.navbar-brand');
+  const links = nav.querySelector('.nav-links');
+  const lang = nav.querySelector('.dropdown');
+  function collides() {
+    const l = links.getBoundingClientRect();
+    return l.width > 0 && (l.left < brand.getBoundingClientRect().right + 10 || l.right > lang.getBoundingClientRect().left - 6);
+  }
+  function fitNav() {
+    nav.classList.remove('nav-tight', 'nav-tighter', 'nav-compact');
+    if (window.innerWidth < 1200) return;
+    for (const step of ['nav-tight', 'nav-tighter', 'nav-compact']) {
+      if (!collides()) return;
+      nav.classList.add(step);
+    }
+  }
+  window.addEventListener('resize', () => {
+    fitNav();
+    if (window.innerWidth >= 1200 && document.getElementById('offcanvasNav').classList.contains('active')) closeMenu();
+  });
+  window.addEventListener('load', fitNav);
+  if (document.fonts) document.fonts.ready.then(fitNav);
+  // measure again when the language changes
+  new MutationObserver(() => requestAnimationFrame(fitNav))
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+  fitNav();
+
+  /* ---- 2. Round social buttons ---- */
+  function makeCircle(a, tipElement) {
+    const name = tipElement.getAttribute('title') || '';
+    const pretty = { instagram: 'Instagram', whatsapp: 'WhatsApp', tripadvisor: 'TripAdvisor', facebook: 'Facebook', telegram: 'Telegram' };
+    a.dataset.name = pretty[name.toLowerCase()] || name;
+    a.setAttribute('aria-label', a.dataset.name);
+    a.classList.add('social-circle');
+    // remove the old Bootstrap tooltip (otherwise two names show)
+    tipElement.removeAttribute('data-bs-toggle');
+    tipElement.removeAttribute('title');
+  }
+  document.querySelectorAll('.hero-social-link').forEach(img => makeCircle(img.parentElement, img));
+  // after the first fade-in, remove the delay classes so hover is instant
+  setTimeout(() => {
+    document.querySelectorAll('.hero-content a.social-circle').forEach(a =>
+      a.classList.remove('fade-up', 'visible', 'delay-200', 'delay-300', 'delay-400', 'delay-500', 'delay-600'));
+  }, 5000);
+})();
